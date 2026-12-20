@@ -1,6 +1,4 @@
-<div align="center">
-  <img src="https://raw.githubusercontent.com/zulfff/zulfff/main/assets/hero.svg?v=2" alt="arya@zulfff — muhammad arya arjuna habibullah, security research / bug bounty / cve hunter" width="100%" />
-</div>
+<div align="center"><a href="https://github.com/zulfff"><img src="assets/hero.svg" alt="Arya (@zulfff) · Security researcher and Rust developer" width="100%"/></a></div>
 
 <p align="center">
   <a href="https://hackerone.com/pelioro"><img src="https://img.shields.io/badge/hackerone-pelioro-0b0e14?style=flat-square&labelColor=0b0e14&logo=hackerone&logoColor=ff6b6b" alt="HackerOne"/></a>
@@ -15,37 +13,18 @@
   <a href="https://hub.xerj.org/contributors/zulfff"><img src="https://hub.xerj.org/contributors/zulfff/badge.svg" alt="XERJ Corpus Hub contributor"/></a>
 </p>
 
-<br/>
+<div align="center"><a href="https://github.com/zulfff?tab=overview"><img src="assets/activity.svg" alt="GitHub contributions over the last year, public repositories and stars" width="100%"/></a><a href="https://github.com/zulfff?tab=repositories"><img src="assets/languages.svg" alt="Primary language distribution across original public repositories" width="100%"/></a></div>
 
-<p><samp><u>./focus</u></samp></p>
+## Featured projects
 
-<p>
-  <code>memory safety</code>
-  <code>tls / pqc</code>
-  <code>waf &amp; ddos</code>
-  <code>ebpf</code>
-  <code>rust</code>
-  <code>agent tooling</code>
-</p>
+<div align="center"><a href="https://github.com/zulfff/argus"><img src="assets/argus.svg" alt="argus · Filters packets with XDP and syncs router configuration." width="33.33%"/></a><a href="https://github.com/zulfff/aegis-waf"><img src="assets/aegis-waf.svg" alt="aegis-waf · Detects suspicious traffic and limits floods of web requests." width="33.33%"/></a><a href="https://github.com/FortressCommunity/fortress-ws"><img src="assets/fortress-ws.svg" alt="fortress-ws · Checks WebSocket connections and enforces rate limits." width="33.33%"/></a><a href="https://github.com/zulfff/SubHost-demo"><img src="assets/SubHost-demo.svg" alt="SubHost-demo · Combines distributed storage with edge computing." width="33.33%"/></a><a href="https://github.com/zulfff/lelouch"><img src="assets/lelouch.svg" alt="lelouch · Shrinks tool output before it reaches a coding assistant." width="33.33%"/></a><a href="https://github.com/zulfff/envforge"><img src="assets/envforge.svg" alt="envforge · Validates config, masks secrets and reloads settings on change." width="33.33%"/></a></div>
 
-<br/>
-
-<p><samp><u>./builds</u></samp></p>
-
-| project | what it is |
-| :------ | :--------- |
-| [`argus`](https://github.com/zulfff/argus) | eBPF firewall and edge-router automation — XDP filtering, WireGuard ZTNA mesh, NetBox/VyOS reconcile |
-| [`aegis-waf`](https://github.com/zulfff/aegis-waf) | WAF with behavioural threat detection and multi-layer DDoS mitigation, written in Rust |
-| [`fortress-ws`](https://github.com/FortressCommunity/fortress-ws) | WebSocket gateway with threat detection, JWT auth, Redis rate limits and a gRPC Rust scanner |
-| [`subhost`](https://github.com/zulfff/SubHost-demo) | DAG consensus, distributed storage and edge compute — quantum-resistant crypto, native IBC |
-| [`lelouch`](https://github.com/zulfff/lelouch) | local-first compression of noisy tool output before it ever reaches the model |
-| [`envforge`](https://github.com/zulfff/envforge) | zero-dependency config manager with validation, hot reload and secret masking |
-
-<br/>
-
-<p><samp><u>./cves</u></samp></p>
+## Security research
 
 <sub>3 verified · 1 pending attribution · 1 advisory-only · listed newest first</sub>
+
+<details>
+<summary>Disclosure notes and patch links</summary>
 
 <p>
   <samp><b>CVE-2026-104255</b> · liboqs · medium · advisory</samp><br/>
@@ -82,9 +61,9 @@
   <sub><code>cwe-122</code> <code>cvss 3.1 5.5 medium (nvd)</code> <code>cvss 4.0 1.2 low (cna)</code> <code>published 19 mar 2026</code> · <a href="https://github.com/wolfSSL/wolfssl/pull/9827">patch ↗</a></sub>
 </p>
 
-<br/>
+</details>
 
-<p><samp><u>./stack</u></samp></p>
+## Tools &amp; languages
 
 <div align="left">
   <img src="https://skillicons.dev/icons?i=rust,go,c,cpp,python,ts,js,nodejs,linux,bash,docker,kubernetes,redis,git,github,neovim&perline=16" alt="Rust, Go, C, C++, Python, TypeScript, JavaScript, Node.js, Linux, Bash, Docker, Kubernetes, Redis, Git, GitHub, Neovim" />
@@ -100,23 +79,8 @@
   <code>bloodhound</code>
 </p>
 
-<br/>
-
-<p><samp><u>./activity</u></samp></p>
-
-<p>
-  <samp>$ 3 verified cves · 2 libraries patched</samp><br/>
-  <samp>$ <a href="https://github.com/zulfff?tab=repositories">67 public repositories</a></samp><br/>
-  <samp>$ joined github in 2024</samp><br/>
-  <samp>$ <a href="mailto:arjunaajalahla100@gmail.com">arjunaajalahla100@gmail.com</a></samp>
-</p>
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=zulfff&theme=github-compact&hide_border=true&area=true&area_color=3b82f6&bg_color=00000000&color=8b949e&line=3b82f6&point=58a6ff&title_color=8b949e&custom_title=recent%20activity" alt="Recent contribution activity" width="100%" />
-</p>
-
 <details>
-<summary><samp>contribution snake</samp></summary>
+<summary>Contribution snake</summary>
 <br/>
 <p align="center">
   <img src="https://raw.githubusercontent.com/zulfff/zulfff/output/github-contribution-grid-snake-dark.svg" alt="Contribution snake" width="100%" />
