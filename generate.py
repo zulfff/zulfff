@@ -3,6 +3,7 @@ from datetime import date
 from html import escape
 from collections import Counter
 import subprocess, json
+from base64 import b64encode
 
 pink, blue, white, gray = '#ffbadb','#aabbff','#faf7ff','#c5c6e0'
 def label(x,y,s,size=18,color=white,bold=False,mono=False):
@@ -78,8 +79,11 @@ def arrow(x,y,c):
     return f'<path d="M{x} {y}l18-18m-16 0h16v16" stroke="{c}" stroke-width="3" fill="none"/>'
 
 def section(key,title,num):
-    petals=''.join(f'<path transform="translate(51 44) rotate({i*72})" d="M0 0Q-14-11-3-19L0-16 3-19Q14-11 0 0" fill="{pink}"/>' for i in range(5))
-    card(key,1040,88,petals+label(87,55,title,32,white,True)+label(944,51,'/ '+num,21,blue,True,True))
+    sticker=b64encode(Path('stickers',key+'.png').read_bytes()).decode('ascii')
+    art=f'<image x="20" y="10" width="112" height="112" href="data:image/png;base64,{sticker}"/>'
+    art+=label(153,79,title,36,white,True)
+    art+=label(937,74,'/ '+num,23,blue,True,True)
+    card(key,1040,132,art)
 
 research=[
 ('44518','liboqs','Verified','XMSS verification','Buffer overread'),
@@ -87,6 +91,11 @@ research=[
 ('3229','wolfSSL','Verified','Certificate chain allocation','Integer overflow'),
 ('6325','wolfSSL','Attribution pending','Signature algorithm list','Out-of-bounds write'),
 ('104255','liboqs','Advisory only','LMS signing','LM-OTS key reuse')]
+writing=[
+    ('28 Aug 2026', 'The Bug Behind', 'the Bug', 'liboqs · Part 2', 'The Bug Behind the Bug: A Second Out-of-Bounds Read in liboqs’ LMS Verifier', 'https://medium.com/@FufuFaf1/the-bug-behind-the-bug-a-second-out-of-bounds-read-in-liboqs-lms-verifier-cf2dd57e55bd'),
+    ('28 Aug 2026', 'Four Bytes', 'of Trust', 'liboqs · Part 1', 'Four Bytes of Trust: How a Length Check That Almost Existed Broke liboqs LMS Verifier', 'https://medium.com/@FufuFaf1/four-bytes-of-trust-how-a-length-check-that-almost-existed-broke-liboqs-lms-verifier-6705fdd68c7f'),
+    ('18 Apr 2026', 'WolfSSL Hunting', 'Experience', 'Bahasa Indonesia', 'WolfSSL Hunting Experience: Cerita Dari Seorang Bug Hunter Pengangguran :V', 'https://medium.com/@FufuFaf1/wolfssl-hunting-experience-cerita-dari-seorang-bug-hunter-pengangguran-v-5b51cd55cefe'),
+]
 contacts=[
 ('HackerOne','https://hackerone.com/pelioro'),
 ('Bugcrowd','https://bugcrowd.com/JustAKids'),
@@ -106,15 +115,16 @@ def profile():
         rows.append(f'<a href="{url}">{img}</a>' if url else img)
     def heading(key,title,num):
         section(key,title,num)
-        tile(key,title)
+        tile(key,title,'https://medium.com/@FufuFaf1' if key=='writing' else '')
     tile('hero','Arya · Security researcher and Rust developer · Anna Yamada',base)
+    heading('overview','GitHub activity','01')
     tile('activity','GitHub contributions, public repositories and stars',base+'?tab=overview')
     tile('languages','Primary languages by repository',base+'?tab=repositories')
-    heading('projects','Featured projects','01')
+    heading('projects','Featured projects','02')
     for name,stack,a,b in projects:
         owner='https://github.com/FortressCommunity' if name=='fortress-ws' else base
         tile(name,name+' · '+a+' '+b,owner+'/'+name,'33.33')
-    heading('research','Security research','02')
+    heading('research','Security research','03')
     for n,lib,status,a,b in research:
         key='CVE-2026-'+n
         c=blue if status=='Verified' else pink
@@ -128,7 +138,16 @@ def profile():
     art+=label(30,171,'1 attribution pending',20,gray)+label(30,199,'1 advisory only',20,gray)
     card('index',360,232,art)
     tile('index','All disclosure notes, sources and patches','disclosures.md','33.33')
-    heading('stack','Tools & languages','03')
+    heading('writing','Latest writing','04')
+    for i,(published,a,b,tag,title,url) in enumerate(writing):
+        c=blue if i==1 else pink
+        art=label(30,48,published,18,c,True,True)+arrow(308,49,c)
+        art+=label(29,98,a,30,white,True)+label(29,134,b,30,white,True)
+        art+=label(30,182,tag,20,gray)
+        key='article'+str(i)
+        card(key,360,216,art)
+        tile(key,title,url,'33.33')
+    heading('stack','Tools & languages','05')
     for i,(title,lines) in enumerate([
         ('Languages',['Rust · Go · C · C++','Python · TypeScript','JavaScript · Bash']),
         ('Development',['Linux · Docker · Kubernetes','Node.js · Redis','Git · GitHub · Neovim']),
@@ -138,7 +157,7 @@ def profile():
             art+=label(30,98+j*32,line,20,gray)
         card('tools'+str(i),360,201,art)
         tile('tools'+str(i),title+' · '+' · '.join(lines),width='33.33')
-    heading('links','Profile links','04')
+    heading('links','Profile links','06')
     for i,(name,url) in enumerate(contacts):
         card('link'+str(i),270,90,label(26,54,name,24,white,True)+arrow(220,54,pink if i%2 else blue))
         tile('link'+str(i),name,url,'25')
