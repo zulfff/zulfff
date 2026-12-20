@@ -3,7 +3,6 @@ from datetime import date
 from html import escape
 from collections import Counter
 import subprocess, json
-from base64 import b64encode
 
 pink, blue, white, gray = '#ffbadb','#aabbff','#faf7ff','#c5c6e0'
 def label(x,y,s,size=18,color=white,bold=False,mono=False):
@@ -78,13 +77,6 @@ def featured():
 def arrow(x,y,c):
     return f'<path d="M{x} {y}l18-18m-16 0h16v16" stroke="{c}" stroke-width="3" fill="none"/>'
 
-def section(key,title,num):
-    sticker=b64encode(Path('stickers',key+'.png').read_bytes()).decode('ascii')
-    art=f'<image x="20" y="10" width="112" height="112" href="data:image/png;base64,{sticker}"/>'
-    art+=label(153,79,title,36,white,True)
-    art+=label(937,74,'/ '+num,23,blue,True,True)
-    card(key,1040,132,art)
-
 research=[
 ('44518','liboqs','Verified','XMSS verification','Buffer overread'),
 ('5188','wolfSSL','Verified','X.509 name parsing','Integer underflow'),
@@ -110,21 +102,20 @@ def profile():
     base='https://github.com/zulfff'
     rows=[]
     def tile(name,alt,url='',width='100'):
-        file='hero.png' if name=='hero' else name+'.svg'
+        file=name+('.png' if name=='hero' or name.startswith('anna-') else '.svg')
         img=f'<img src="assets/{file}" width="{width}%" alt="{escape(alt)}"/>'
         rows.append(f'<a href="{url}">{img}</a>' if url else img)
-    def heading(key,title,num):
-        section(key,title,num)
-        tile(key,title,'https://medium.com/@FufuFaf1' if key=='writing' else '')
+    def heading(key,title):
+        tile('anna-'+key,title+ ' · Anna Yamada','https://medium.com/@FufuFaf1' if key=='writing' else '')
     tile('hero','Arya · Security researcher and Rust developer · Anna Yamada',base)
-    heading('overview','GitHub activity','01')
+    heading('overview','GitHub activity')
     tile('activity','GitHub contributions, public repositories and stars',base+'?tab=overview')
     tile('languages','Primary languages by repository',base+'?tab=repositories')
-    heading('projects','Featured projects','02')
+    heading('projects','Featured projects')
     for name,stack,a,b in projects:
         owner='https://github.com/FortressCommunity' if name=='fortress-ws' else base
         tile(name,name+' · '+a+' '+b,owner+'/'+name,'33.33')
-    heading('research','Security research','03')
+    heading('research','Security research')
     for n,lib,status,a,b in research:
         key='CVE-2026-'+n
         c=blue if status=='Verified' else pink
@@ -138,7 +129,7 @@ def profile():
     art+=label(30,171,'1 attribution pending',20,gray)+label(30,199,'1 advisory only',20,gray)
     card('index',360,232,art)
     tile('index','All disclosure notes, sources and patches','disclosures.md','33.33')
-    heading('writing','Latest writing','04')
+    heading('writing','Latest writing')
     for i,(published,a,b,tag,title,url) in enumerate(writing):
         c=blue if i==1 else pink
         art=label(30,48,published,18,c,True,True)+arrow(308,49,c)
@@ -147,7 +138,7 @@ def profile():
         key='article'+str(i)
         card(key,360,216,art)
         tile(key,title,url,'33.33')
-    heading('stack','Tools & languages','05')
+    heading('stack','Tools & languages')
     for i,(title,lines) in enumerate([
         ('Languages',['Rust · Go · C · C++','Python · TypeScript','JavaScript · Bash']),
         ('Development',['Linux · Docker · Kubernetes','Node.js · Redis','Git · GitHub · Neovim']),
@@ -157,7 +148,7 @@ def profile():
             art+=label(30,98+j*32,line,20,gray)
         card('tools'+str(i),360,201,art)
         tile('tools'+str(i),title+' · '+' · '.join(lines),width='33.33')
-    heading('links','Profile links','06')
+    heading('links','Profile links')
     for i,(name,url) in enumerate(contacts):
         card('link'+str(i),270,90,label(26,54,name,24,white,True)+arrow(220,54,pink if i%2 else blue))
         tile('link'+str(i),name,url,'25')
